@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/ai/sriwedari_ai_sheet.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/providers/core_providers.dart';
 import '../../../../core/router/app_routes.dart';
@@ -123,6 +124,23 @@ class _UserDashboardScreenState extends ConsumerState<UserDashboardScreen> {
                     controller: _searchController,
                     hint: 'Cari galeri, tari daerah, atau kostum...',
                     onSubmitted: _submitSearch,
+                  ),
+                  const SizedBox(height: 14),
+                  FadeSlideEntrance(
+                    index: 1,
+                    onceKey: 'dash_empu_ai',
+                    slideOffset: 10,
+                    child: SriwedariUserAiPromptBanner(
+                      onOpenAi: () => showUserAiAssistantModal(
+                        context,
+                        contextRoute: AppRoutes.userDashboard,
+                      ),
+                      onQuickAsk: (prompt) => showUserAiAssistantModal(
+                        context,
+                        contextRoute: AppRoutes.userDashboard,
+                        initialPrompt: prompt,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 18),
 

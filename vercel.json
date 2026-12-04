@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "if [ -d \"_flutter_sdk\" ]; then git -C _flutter_sdk pull --ff-only; else git clone https://github.com/flutter/flutter.git --depth 1 -b stable _flutter_sdk; fi && git config --global --add safe.directory \"$(pwd)/_flutter_sdk\"",
+  "buildCommand": "export PATH=\"$(pwd)/_flutter_sdk/bin:$PATH\" && flutter config --no-analytics && flutter pub get && if [ -n \"$API_BASE_URL\" ]; then flutter build web --release --dart-define=APP_FLAVOR=${APP_FLAVOR:-prod} --dart-define=API_BASE_URL=\"$API_BASE_URL\"; else flutter build web --release --dart-define=APP_FLAVOR=${APP_FLAVOR:-prod}; fi",
+  "outputDirectory": "build/web",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

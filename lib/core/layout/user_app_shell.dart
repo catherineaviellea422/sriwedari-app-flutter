@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../features/auth/presentation/providers/auth_provider.dart';
+import '../ai/sriwedari_ai_sheet.dart';
 import '../config/app_config.dart';
 import '../router/app_routes.dart';
 import '../theme/app_colors.dart';
@@ -212,10 +213,15 @@ class _UserAppShellState extends ConsumerState<UserAppShell> {
           preferredSize: const Size.fromHeight(58),
           child: _UserTopNavbar(
             showMenuButton: sizeClass != WindowSizeClass.expanded,
+            showAiFullLabel: sizeClass != WindowSizeClass.compact,
             topContext: topContext,
             authState: authState,
             onBackTap: () => _handleContextualBack(context, topContext),
             onOpenMenu: () => _scaffoldKey.currentState?.openDrawer(),
+            onOpenAi: () => showUserAiAssistantModal(
+              context,
+              contextRoute: currentLocation,
+            ),
             onAvatarTap: () {
               if (authState.isAuthenticated) {
                 context.go(AppRoutes.userProfile);
@@ -317,18 +323,22 @@ class _UserAppShellState extends ConsumerState<UserAppShell> {
 class _UserTopNavbar extends StatelessWidget {
   const _UserTopNavbar({
     required this.showMenuButton,
+    required this.showAiFullLabel,
     required this.topContext,
     required this.authState,
     required this.onBackTap,
     required this.onOpenMenu,
+    required this.onOpenAi,
     required this.onAvatarTap,
   });
 
   final bool showMenuButton;
+  final bool showAiFullLabel;
   final _UserTopContext topContext;
   final AuthState authState;
   final VoidCallback onBackTap;
   final VoidCallback onOpenMenu;
+  final VoidCallback onOpenAi;
   final VoidCallback onAvatarTap;
 
   @override
@@ -427,6 +437,14 @@ class _UserTopNavbar extends StatelessWidget {
                   ),
                   tooltip: 'Buka Panel Kurator',
                 ),
+              SriwedariAiTopBarChip(
+                key: const ValueKey('user-ai-fab'),
+                label: showAiFullLabel ? 'Empu AI' : 'AI',
+                tooltip: 'Tanya Empu Sriwedari AI (Pemandu Budaya & Kostum)',
+                darkSurface: true,
+                onPressed: onOpenAi,
+              ),
+              const SizedBox(width: 8),
               InkWell(
                 onTap: onAvatarTap,
                 borderRadius: BorderRadius.circular(999),

@@ -195,8 +195,21 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                                       .read(adminUsersProvider.notifier)
                                       .refresh();
                                   ref.invalidate(adminAnalyticsProvider);
+                                  final savedName = nameCtrl.text.trim();
                                   if (dialogCtx.mounted) {
                                     Navigator.of(dialogCtx).pop();
+                                  }
+                                  if (mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        backgroundColor: AppColors.brandGreen,
+                                        content: Text(
+                                          existing == null
+                                              ? 'Data pengguna $savedName berhasil ditambahkan'
+                                              : 'Data akun $savedName berhasil diperbarui',
+                                        ),
+                                      ),
+                                    );
                                   }
                                 } on ApiException catch (e) {
                                   setDialogState(() => isSaving = false);

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../features/auth/presentation/providers/auth_provider.dart';
+import '../ai/sriwedari_ai_sheet.dart';
 import '../config/app_config.dart';
 import '../router/app_routes.dart';
 import '../theme/app_colors.dart';
@@ -310,6 +311,10 @@ class _AdminAppShellState extends ConsumerState<AdminAppShell> {
                         onBackTap: () => _handleContextualBack(context, topContext),
                         onOpenMenu: () => _scaffoldKey.currentState?.openDrawer(),
                         onOpenPalette: () => CommandPaletteDialog.show(context),
+                        onOpenAi: () => showAdminAiAssistantModal(
+                          context,
+                          contextRoute: currentLocation,
+                        ),
                         onLogout: _handleLogout,
                       ),
                       Expanded(child: widget.navigationShell),
@@ -355,6 +360,7 @@ class _AdminTopBar extends StatelessWidget {
     required this.onBackTap,
     required this.onOpenMenu,
     required this.onOpenPalette,
+    required this.onOpenAi,
     required this.onLogout,
   });
 
@@ -365,6 +371,7 @@ class _AdminTopBar extends StatelessWidget {
   final VoidCallback onBackTap;
   final VoidCallback onOpenMenu;
   final VoidCallback onOpenPalette;
+  final VoidCallback onOpenAi;
   final VoidCallback onLogout;
 
   @override
@@ -454,6 +461,14 @@ class _AdminTopBar extends StatelessWidget {
                   tooltip: 'Pintasan Cepat',
                 ),
               const SizedBox(width: 6),
+              SriwedariAiTopBarChip(
+                key: const ValueKey('admin-ai-fab'),
+                label: showSearchPill ? 'Kurator AI' : 'AI',
+                tooltip: 'Buka Kurator Sriwedari AI (Analisis & Draf)',
+                darkSurface: false,
+                onPressed: onOpenAi,
+              ),
+              const SizedBox(width: 4),
               IconButton(
                 onPressed: onLogout,
                 icon: const Icon(Icons.logout_rounded, color: AppColors.error),
