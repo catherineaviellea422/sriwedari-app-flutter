@@ -191,7 +191,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('dash-open-empu-ai-btn')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Pemandu Budaya & Busana'), findsOneWidget);
+      expect(find.text('Pemandu Lengkap Portal Pengunjung'), findsOneWidget);
 
       await tester.enterText(
         find.byKey(const ValueKey('ai-chat-input')),

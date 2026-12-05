@@ -20,10 +20,10 @@ const Set<String> _adminShellRootRoutes = {
 };
 
 const List<String> _userStarterPrompts = [
+  'Ceritakan sejarah Taman Sriwedari 1899 & Dewan Kurator',
   'Rekomendasikan busana adat Jawa yang stoknya tersedia',
-  'Kapan jadwal Wayang Orang terdekat & tarif VIP?',
-  'Ceritakan filosofi Tari Bedhaya Ketawang',
-  'Apa promo kupon aktif & aturan deposit sewa?',
+  'Jadwal Wayang Orang terdekat, tarif VIP & cara pesan kursi',
+  'Cek status pesanan, e-tiket & Poin Budaya saya',
 ];
 
 const List<String> _adminStarterPrompts = [
@@ -326,10 +326,15 @@ class _UserAiAssistantSheetState extends ConsumerState<_UserAiAssistantSheet> {
 
   void _navigateRecommendation(UserAiRecommendation rec) {
     Navigator.of(context).pop();
-    if (rec.type == 'event') {
-      context.go(rec.route);
-    } else {
+    if (rec.type == 'costume' ||
+        rec.type == 'gallery' ||
+        rec.route == AppRoutes.userBooking ||
+        rec.route.startsWith('${AppRoutes.blog}/') ||
+        rec.route == AppRoutes.aboutHistory ||
+        rec.route == AppRoutes.aboutCurators) {
       context.push(rec.route);
+    } else {
+      context.go(rec.route);
     }
   }
 
@@ -340,12 +345,12 @@ class _UserAiAssistantSheetState extends ConsumerState<_UserAiAssistantSheet> {
 
     return _SharedAiSheetScaffold(
       badgeText: 'EMPU SRIWEDARI AI',
-      title: 'Pemandu Budaya & Busana',
-      subtitle: 'Tanya sejarah tari Nusantara, stok busana adat, dan jadwal pentas',
+      title: 'Pemandu Lengkap Portal Pengunjung',
+      subtitle: 'Tanya tarian, pentas, sejarah 1899, warta budaya, busana & akun Anda',
       emptyTitle: 'Sugeng Rawuh di Empu Sriwedari AI',
       emptyDescription:
-          'Saya siap membantu Anda memilih busana keraton yang tersedia, menjelaskan filosofi tarian, hingga mengecek kursi pagelaran Wayang Orang.',
-      inputHint: 'Tanyakan busana adat, tari daerah, atau jadwal...',
+          'Tanyakan apa saja di Galeri Sriwedari: arsip tari & filosofi, gending pengiring, sejarah 1899, Dewan Kurator, jadwal Wayang Orang, sewa busana, hingga status pesanan & tiket Anda.',
+      inputHint: 'Tanya tarian, jadwal pentas, sejarah, sewa, atau pesanan...',
       starterPrompts: _userStarterPrompts,
       session: session,
       onSend: (msg) =>
@@ -1031,6 +1036,11 @@ class _UserRecommendationTile extends StatelessWidget {
     final icon = switch (rec.type) {
       'costume' => Icons.checkroom_rounded,
       'event' => Icons.theater_comedy_rounded,
+      'page' => rec.route.startsWith('/warta')
+          ? Icons.menu_book_rounded
+          : rec.route.startsWith('/profil')
+              ? Icons.receipt_long_rounded
+              : Icons.museum_outlined,
       _ => Icons.photo_library_rounded,
     };
 
