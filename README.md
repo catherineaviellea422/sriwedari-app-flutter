@@ -76,7 +76,7 @@ Untuk perangkat HP fisik dalam jaringan Wi-Fi yang sama, arahkan `API_BASE_URL` 
 flutter run --dart-define=API_BASE_URL=http://<IP_LOKAL_LAPTOP>:5000
 ```
 
-Untuk build rilis produksi (tombol demo otomatis disembunyikan):
+Untuk build rilis produksi:
 
 ```powershell
 flutter build web --release --dart-define=APP_FLAVOR=prod --dart-define=API_BASE_URL=https://sriwedari-backend.onrender.com

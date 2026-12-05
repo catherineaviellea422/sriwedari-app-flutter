@@ -189,7 +189,11 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('GALERI SRIWEDARI'), findsOneWidget);
-        await tester.tap(find.text('Demo 1-Klik Pengguna (Dev)'));
+        expect(find.textContaining('Demo 1-Klik'), findsNothing);
+        final fields = find.byType(TextFormField);
+        await tester.enterText(fields.at(0), 'oliv@example.com');
+        await tester.enterText(fields.at(1), 'rahasia123');
+        await tester.tap(find.text('Masuk Sekarang'));
         await tester.pumpAndSettle();
 
         expect(find.text('Selamat datang di Galeri Sriwedari'), findsOneWidget);
@@ -219,8 +223,11 @@ void main() {
         await tester.pumpWidget(createTestApp(container: container));
         await tester.pumpAndSettle();
 
-        // Login sebagai User lewat UI tombol Demo 1-Klik
-        await tester.tap(find.text('Demo 1-Klik Pengguna (Dev)'));
+        // Login sebagai User lewat form login asli
+        final fields = find.byType(TextFormField);
+        await tester.enterText(fields.at(0), 'oliv@example.com');
+        await tester.enterText(fields.at(1), 'rahasia123');
+        await tester.tap(find.text('Masuk Sekarang'));
         await tester.pumpAndSettle();
         expect(find.text('Selamat datang di Galeri Sriwedari'), findsOneWidget);
 
@@ -259,8 +266,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Login sebagai Admin'), findsOneWidget);
 
-        // Login Demo Kurator
-        await tester.tap(find.text('Demo 1-Klik Kurator (Dev)'));
+        // Login Admin lewat form kredensial asli
+        expect(find.textContaining('Demo 1-Klik'), findsNothing);
+        final adminFields = find.byType(TextFormField);
+        await tester.enterText(adminFields.at(0), 'admin@galerisriwedari.id');
+        await tester.enterText(adminFields.at(1), 'rahasia123');
+        await tester.tap(find.text('Masuk'));
         await tester.pumpAndSettle();
 
         expect(

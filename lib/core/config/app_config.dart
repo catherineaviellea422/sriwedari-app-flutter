@@ -14,7 +14,7 @@ class AppConfig {
   final String appName;
 
   bool get isDev => flavor == AppFlavor.dev;
-  bool get showDemoShortcuts => flavor != AppFlavor.prod;
+  bool get showDemoShortcuts => false;
 
   static const String _envBaseUrl = String.fromEnvironment('API_BASE_URL');
   static const String _envFlavor = String.fromEnvironment('APP_FLAVOR', defaultValue: 'dev');

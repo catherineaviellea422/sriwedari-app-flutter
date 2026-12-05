@@ -1,7 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/providers/core_providers.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -67,21 +66,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
-  Future<void> _fillAndSubmitDemo() async {
-    if (_selectedRole == 'admin') {
-      _emailController.text = 'admin@galerisriwedari.id';
-      _passwordController.text = 'rahasia123';
-    } else {
-      _emailController.text = 'oliv@example.com';
-      _passwordController.text = 'rahasia123';
-    }
-    await _submit();
-  }
-
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
-    final config = ref.watch(appConfigProvider);
 
     return AuthHeritageBackdrop(
       title: 'GALERI SRIWEDARI',
@@ -237,35 +224,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               isLoading: authState.isLoading,
               onPressed: _submit,
             ),
-            if (config.showDemoShortcuts) ...[
-              const SizedBox(height: 10),
-              OutlinedButton.icon(
-                onPressed: authState.isLoading ? null : _fillAndSubmitDemo,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.goldLight,
-                  side: BorderSide(color: AppColors.gold.withValues(alpha: 0.4)),
-                  minimumSize: const Size(double.infinity, 42),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-                  ),
-                ),
-                icon: const Icon(Icons.bolt_rounded, size: 17),
-                label: Text(
-                  _selectedRole == 'admin'
-                      ? 'Demo 1-Klik Kurator (Dev)'
-                      : 'Demo 1-Klik Pengguna (Dev)',
-                  style: AppTypography.labelMd(color: AppColors.goldLight),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'Server Dev: ${config.baseUrl}',
-                textAlign: TextAlign.center,
-                style: AppTypography.labelSm(
-                  color: AppColors.canvas.withValues(alpha: 0.78),
-                ),
-              ),
-            ],
             const SizedBox(height: 12),
             OutlinedButton.icon(
               key: const ValueKey('login-guest-cta'),
